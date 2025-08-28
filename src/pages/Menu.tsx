@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { MenuItem } from '@shared/schema';
+import { MenuItem } from '../data/mockData';
 import { AnimatedSection } from '@/components/AnimatedSection';
 import { MenuCard } from '@/components/MenuCard';
 import { Button } from '@/components/ui/button';

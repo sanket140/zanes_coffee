@@ -4,17 +4,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
-import { insertContactSchema } from '@shared/schema';
+// Contact form schema
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 
-const contactFormSchema = insertContactSchema.extend({
+const contactFormSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Please enter a valid email address'),
-  message: z.string().optional(),
+  phone: z.string().optional(),
+  message: z.string().min(1, 'Message is required'),
 });
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
@@ -28,13 +29,17 @@ export function ContactForm() {
     defaultValues: {
       name: '',
       email: '',
+      phone: '',
       message: '',
     },
   });
 
   const createContactMutation = useMutation({
     mutationFn: async (data: ContactFormData) => {
-      const response = await apiRequest('POST', '/api/contacts', data);
+      const response = await apiRequest('/api/contacts', { 
+        method: 'POST', 
+        body: JSON.stringify(data) 
+      });
       return response.json();
     },
     onSuccess: () => {

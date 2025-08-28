@@ -1,4 +1,4 @@
-import { MenuItem } from '@shared/schema';
+import { MenuItem } from '../data/mockData';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -19,7 +19,7 @@ export function MenuCard({ item, onAddToCart }: MenuCardProps) {
     >
       <div className="image-hover-effect">
         <img 
-          src={item.imageUrl || '/placeholder-food.jpg'} 
+          src={item.image || 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300'} 
           alt={item.name}
           className="w-full h-48 object-cover"
           data-testid={`menu-image-${item.id}`}
