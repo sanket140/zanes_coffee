@@ -1,0 +1,880 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zane's Cafe - Pet-Friendly Coffee Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                    serif: ["Playfair Display", "serif"],
+                    script: ["Dancing Script", "cursive"],
+                },
+                animation: {
+                    'fade-in': 'fadeIn 0.8s ease-in-out',
+                    'slide-up': 'slideUp 0.6s ease-out',
+                    'bounce-gentle': 'bounceGentle 2s infinite',
+                    'float': 'float 3s ease-in-out infinite',
+                    'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --background: hsl(39 50% 98%);
+            --foreground: hsl(25 40% 15%);
+            --card: hsl(40 60% 96%);
+            --card-foreground: hsl(25 40% 15%);
+            --popover: hsl(40 60% 96%);
+            --popover-foreground: hsl(25 40% 15%);
+            --primary: hsl(25 60% 22%);
+            --primary-foreground: hsl(39 50% 98%);
+            --secondary: hsl(35 40% 75%);
+            --secondary-foreground: hsl(25 40% 15%);
+            --muted: hsl(38 30% 88%);
+            --muted-foreground: hsl(25 20% 45%);
+            --accent: hsl(22 85% 52%);
+            --accent-foreground: hsl(39 50% 98%);
+            --destructive: hsl(0 62% 55%);
+            --destructive-foreground: hsl(39 50% 98%);
+            --border: hsl(35 20% 85%);
+            --input: hsl(35 20% 85%);
+            --ring: hsl(25 60% 22%);
+            --radius: 0.75rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounceGentle 2s infinite;
+        }
+
+        .image-hover-effect {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-hover-effect img {
+            transition: transform 0.5s ease;
+        }
+
+        .image-hover-effect:hover img {
+            transform: scale(1.1);
+        }
+
+        .coffee-steam {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.6), transparent);
+            border-radius: 50%;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .coffee-steam:nth-child(2) {
+            left: 45%;
+            animation-delay: 0.5s;
+        }
+
+        .coffee-steam:nth-child(3) {
+            left: 55%;
+            animation-delay: 1s;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground overflow-x-hidden">
+    <!-- Navigation Progress Bar -->
+    <div class="nav-progress" id="navProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-script text-3xl font-bold text-gradient">
+                    Zane's
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-foreground hover:text-accent transition-colors duration-300 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-foreground hover:text-accent transition-colors duration-300 font-medium">About Us</a>
+                    <a href="#menu" class="nav-link text-foreground hover:text-accent transition-colors duration-300 font-medium">Menu</a>
+                    <a href="#gallery" class="nav-link text-foreground hover:text-accent transition-colors duration-300 font-medium">Gallery</a>
+                    <a href="#contact" class="nav-link text-foreground hover:text-accent transition-colors duration-300 font-medium">Contact</a>
+                </div>
+
+                <!-- Order Now Button -->
+                <button class="hidden md:block bg-accent text-accent-foreground px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                    Order Now
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-foreground" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="md:hidden mobile-menu hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-foreground hover:text-accent transition-colors duration-300">Home</a>
+                <a href="#about" class="block py-2 text-foreground hover:text-accent transition-colors duration-300">About Us</a>
+                <a href="#menu" class="block py-2 text-foreground hover:text-accent transition-colors duration-300">Menu</a>
+                <a href="#gallery" class="block py-2 text-foreground hover:text-accent transition-colors duration-300">Gallery</a>
+                <a href="#contact" class="block py-2 text-foreground hover:text-accent transition-colors duration-300">Contact</a>
+                <button class="w-full mt-4 bg-accent text-accent-foreground px-6 py-2 rounded-full font-semibold">
+                    Order Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section relative parallax-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+        <!-- A modern coffee shop interior with exposed brick walls, industrial lighting, and cozy seating areas -->
+        <div class="container mx-auto px-6 text-center text-white">
+            <div class="animate-fade-in">
+                <h1 class="font-serif text-6xl md:text-8xl font-bold mb-6">
+                    <span class="text-gradient">ZANE'S</span>
+                    <div class="relative inline-block">
+                        CAFE
+                        <div class="coffee-steam"></div>
+                        <div class="coffee-steam"></div>
+                        <div class="coffee-steam"></div>
+                    </div>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 font-light">Where Coffee Meets Companionship</p>
+                <div class="space-x-4">
+                    <button class="bg-accent text-accent-foreground px-8 py-4 rounded-full font-semibold text-lg hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                        Explore Our Menu
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-foreground transition-all duration-300">
+                        Meet Our Pets
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slide-up">
+                    <h2 class="font-serif text-5xl font-bold mb-6 text-gradient">Discover Who We Are</h2>
+                    <p class="text-lg mb-6 text-muted-foreground leading-relaxed">
+                        In a cozy nook of Mumbai, you'll find Zane's, a space that is truly for family. Born out of our own need—Zane, our furry companion—this specialty cafe is more than just a coffee spot.
+                    </p>
+                    <p class="text-lg mb-8 text-muted-foreground leading-relaxed">
+                        We are here to pamper your pets while you sip your perfect cup. This cafe gives pride in being a safe, pet-friendly space and truly caring family cafe.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="bg-accent text-accent-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 animate-pulse-soft">
+                                <i class="fas fa-paw text-2xl"></i>
+                            </div>
+                            <p class="font-semibold">Pet Friendly</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-accent text-accent-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 animate-pulse-soft">
+                                <i class="fas fa-coffee text-2xl"></i>
+                            </div>
+                            <p class="font-semibold">Premium Coffee</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-accent text-accent-foreground w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-2 animate-pulse-soft">
+                                <i class="fas fa-heart text-2xl"></i>
+                            </div>
+                            <p class="font-semibold">Family Care</p>
+                        </div>
+                    </div>
+
+                    <button class="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                        Learn More About Us
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <!-- Two adorable dogs sitting in a modern cafe setting, wearing blue harnesses -->
+                    <div class="image-hover-effect rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                             alt="Pet-friendly cafe atmosphere with dogs" 
+                             class="w-full h-96 object-cover">
+                    </div>
+                    
+                    <!-- Floating Stats Cards -->
+                    <div class="absolute -bottom-6 -left-6 bg-card p-6 rounded-xl shadow-lg animate-float">
+                        <div class="text-3xl font-bold text-accent">500+</div>
+                        <div class="text-sm text-muted-foreground">Happy Pet Families</div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 bg-card p-6 rounded-xl shadow-lg animate-float" style="animation-delay: 1s;">
+                        <div class="text-3xl font-bold text-accent">7AM</div>
+                        <div class="text-sm text-muted-foreground">Opening Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section py-20 bg-muted">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-5xl font-bold mb-6 text-gradient">Explore Our Menu</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Our Chef Parul Ghosal, the extraordinaire! Zane himself works to ensure that every guest feels like a home with us.
+                </p>
+            </div>
+
+            <!-- Menu Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="menu-filter-btn bg-accent text-accent-foreground px-6 py-2 rounded-full font-semibold transition-all duration-300" data-filter="all">
+                    All Items
+                </button>
+                <button class="menu-filter-btn bg-card text-card-foreground px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-filter="breakfast">
+                    Breakfast
+                </button>
+                <button class="menu-filter-btn bg-card text-card-foreground px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-filter="beverages">
+                    Beverages
+                </button>
+                <button class="menu-filter-btn bg-card text-card-foreground px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-filter="mains">
+                    Mains
+                </button>
+                <button class="menu-filter-btn bg-card text-card-foreground px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-accent-foreground" data-filter="desserts">
+                    Desserts
+                </button>
+            </div>
+
+            <!-- Menu Items Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+                <!-- Breakfast Items -->
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="breakfast">
+                    <!-- Fresh breakfast plate with eggs benedict and colorful garnishes -->
+                    <div class="image-hover-effect">
+                        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
+                             alt="Chilli Labneh Eggs" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Chilli Labneh Eggs</h3>
+                            <span class="text-lg font-bold text-accent">₹380</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">2 Poached Eggs, On A Bed Of Garlic Yogurt, Topped With Chilli Oil</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="breakfast">
+                    <!-- Elegant French omelet on a white plate with herbs -->
+                    <div class="image-hover-effect">
+                        <img src="https://pixabay.com/get/gc74d590c545cf0e4155aba3f300f01ebb37cd52f8b32784b6322033b609549886948edd5a103ed683424f8043f61b2cd18c50378492d318554934038b618da84_1280.jpg" 
+                             alt="French Omelet" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">French Omelet</h3>
+                            <span class="text-lg font-bold text-accent">₹410</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">A Classic, Creamy French Omelette Made With Free Range Eggs</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="breakfast">
+                    <!-- Gourmet eggs benedict with hollandaise sauce on sourdough -->
+                    <div class="image-hover-effect">
+                        <img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
+                             alt="Eggs Benedict On Toast" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Eggs Benedict On Toast</h3>
+                            <span class="text-lg font-bold text-accent">₹430</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">2 Poached Eggs On Toast With Hollandaise Sauce</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="beverages">
+                    <!-- Artisanal coffee brewing equipment with steam and coffee beans -->
+                    <div class="image-hover-effect">
+                        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
+                             alt="House Specialty Brew" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">House Specialty Brews</h3>
+                            <span class="text-lg font-bold text-accent">₹250</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">Our signature coffee blends, expertly crafted by our baristas</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="beverages">
+                    <!-- Beautiful latte art in a ceramic cup with coffee beans scattered around -->
+                    <div class="image-hover-effect">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
+                             alt="Artisan Coffee" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Artisan Coffee</h3>
+                            <span class="text-lg font-bold text-accent">₹180</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">Premium single-origin coffee with perfect latte art</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mains -->
+                <div class="menu-card bg-card rounded-2xl overflow-hidden shadow-lg" data-category="mains">
+                    <!-- Gourmet sandwich with fresh ingredients beautifully plated -->
+                    <div class="image-hover-effect">
+                        <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
+                             alt="Gourmet Sandwich" 
+                             class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold">Gourmet Sandwiches</h3>
+                            <span class="text-lg font-bold text-accent">₹450</span>
+                        </div>
+                        <p class="text-muted-foreground mb-4">Artisanal sandwiches with premium ingredients and sides</p>
+                        <button class="w-full bg-accent text-accent-foreground py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                    View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-5xl font-bold mb-6 text-gradient">Visual Delights</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Experience the ambiance, taste the artistry, and witness the joy of our pet-friendly cafe
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Food presentation photos with professional plating and styling -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Beautiful food plating" 
+                         class="w-full h-40 object-cover">
+                </div>
+                
+                <!-- Modern cafe interior with warm lighting and cozy seating -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Cafe interior design" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Coffee brewing process with barista hands and equipment -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Coffee brewing process" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Dogs enjoying the pet-friendly cafe environment -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Pet-friendly cafe atmosphere" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Freshly baked pastries and desserts display -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Fresh pastries and desserts" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Coffee beans and brewing equipment close-up -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Coffee beans and equipment" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Happy customers with their pets in the cafe -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Customers with pets" 
+                         class="w-full h-40 object-cover">
+                </div>
+
+                <!-- Artisanal coffee presentation with latte art -->
+                <div class="image-hover-effect rounded-xl overflow-hidden shadow-lg cursor-pointer gallery-item">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
+                         alt="Latte art presentation" 
+                         class="w-full h-40 object-cover">
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                    View All Photos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section py-20 bg-muted">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-serif text-5xl font-bold mb-6 text-gradient">Get in Touch</h2>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Phone Number</p>
+                                <p class="text-muted-foreground">+91 9819820202</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-muted-foreground">connect@zanes.coffee</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Cafe Timings</p>
+                                <p class="text-muted-foreground">7:00 AM to 12:00 AM Midnight<br>Monday to Sunday</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Find Us</p>
+                                <p class="text-muted-foreground">11th floor, Urmi Estate, Ganpatrao Kadam Marg, Lower Parel West<br>Mumbai, MH 400013</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="bg-primary text-primary-foreground w-12 h-12 rounded-full flex items-center justify-center hover:bg-opacity-90 transition-all duration-300 hover-scale">
+                            <i class="fab fa-spotify"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Cozy cafe interior with modern furniture and warm ambiance -->
+                    <div class="image-hover-effect rounded-2xl overflow-hidden shadow-2xl mb-8">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                             alt="Cafe interior seating area" 
+                             class="w-full h-64 object-cover">
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form class="bg-card p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold mb-6">Get in Touch With Us</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <input type="text" 
+                                       placeholder="Name" 
+                                       class="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300"
+                                       data-mock="true">
+                            </div>
+                            
+                            <div>
+                                <input type="email" 
+                                       placeholder="Email" 
+                                       class="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300"
+                                       data-mock="true">
+                            </div>
+                            
+                            <div>
+                                <textarea placeholder="Your message (optional)" 
+                                          rows="4" 
+                                          class="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-300"
+                                          data-mock="true"></textarea>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-accent text-accent-foreground py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300"
+                                    data-event="click:handleSubmit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-primary-foreground py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="font-script text-3xl font-bold mb-4">Zane's</div>
+                    <p class="text-opacity-80 text-primary-foreground mb-4">
+                        Zane's Hospitality & Pet Spa Pvt Ltd<br>
+                        GST - 27AACCZ2784R1ZD
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">Home</a>
+                        <a href="#about" class="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">About Us</a>
+                        <a href="#menu" class="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">Menu</a>
+                        <a href="#gallery" class="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">Gallery</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300">
+                            <i class="fab fa-spotify text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-primary-foreground border-opacity-20 mt-8 pt-8 text-center">
+                <p class="text-opacity-80 text-primary-foreground">
+                    © 2024 Zane's Cafe. All rights reserved. Made with ❤️ for pets and coffee lovers.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919819820202" class="floating-whatsapp bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- JavaScript for interactions -->
+    <script>
+        (function() {
+            // Navigation progress bar
+            function updateNavProgress() {
+                const scrolled = window.pageYOffset;
+                const maxHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = (scrolled / maxHeight) * 100;
+                document.getElementById('navProgress').style.width = progress + '%';
+            }
+
+            // Smooth scrolling for navigation
+            function initSmoothScrolling() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Mobile menu toggle
+            function initMobileMenu() {
+                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+                const mobileMenu = document.querySelector('.mobile-menu');
+                
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Menu filtering
+            function initMenuFiltering() {
+                const filterBtns = document.querySelectorAll('.menu-filter-btn');
+                const menuItems = document.querySelectorAll('.menu-card');
+
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Update active button
+                        filterBtns.forEach(b => {
+                            b.classList.remove('bg-accent', 'text-accent-foreground');
+                            b.classList.add('bg-card', 'text-card-foreground');
+                        });
+                        this.classList.remove('bg-card', 'text-card-foreground');
+                        this.classList.add('bg-accent', 'text-accent-foreground');
+
+                        // Filter items
+                        const filter = this.getAttribute('data-filter');
+                        menuItems.forEach(item => {
+                            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                                item.style.display = 'block';
+                                item.classList.add('animate-fade-in');
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+            }
+
+            // Intersection Observer for animations
+            function initScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate-fade-in');
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe elements for animation
+                document.querySelectorAll('.menu-card, .gallery-item, .image-hover-effect').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            // Gallery lightbox (simplified)
+            function initGallery() {
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        // TODO: Implement lightbox functionality
+                        console.log('Gallery item clicked - implement lightbox');
+                    });
+                });
+            }
+
+            // Form submission handler
+            function initContactForm() {
+                document.querySelector('form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // TODO: Implement form submission logic
+                    console.log('Form submitted - implement backend integration');
+                    alert('Thank you for your message! We\'ll get back to you soon.');
+                });
+            }
+
+            // Initialize all functions
+            document.addEventListener('DOMContentLoaded', function() {
+                initSmoothScrolling();
+                initMobileMenu();
+                initMenuFiltering();
+                initScrollAnimations();
+                initGallery();
+                initContactForm();
+            });
+
+            // Update progress on scroll
+            window.addEventListener('scroll', updateNavProgress);
+        })();
+    </script>
+</body>
+</html>

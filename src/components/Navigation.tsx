@@ -22,13 +22,19 @@ export function Navigation() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass-effect" data-testid="navigation">
+    <nav 
+      className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md shadow-md" 
+      data-testid="navigation"
+    >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
+          {/* Logo */}
           <Link href="/" data-testid="logo-link">
-            <div className="font-script text-3xl font-bold text-gradient cursor-pointer">
-              Zane's
-            </div>
+            <img
+              src="https://zanes.coffee/wp-content/uploads/2023/02/cropped-cropped-cropped-cropped-zanes-logo-wht-1-e1714741806922.png"
+              alt="Zane's Coffee Logo"
+              className="h-12 cursor-pointer"
+            />
           </Link>
           
           {/* Desktop Navigation */}
@@ -38,7 +44,7 @@ export function Navigation() {
                 key={link.href} 
                 href={link.href}
                 data-testid={`nav-link-${link.label.toLowerCase().replace(' ', '-')}`}
-                className={`text-foreground hover:text-accent transition-all duration-300 font-medium hover:scale-105 hover:rotate-1 ${
+                className={`text-white hover:text-accent transition-all duration-300 font-medium hover:scale-105 hover:rotate-1 ${
                   isActive(link.href) ? 'text-accent font-bold' : ''
                 }`}
               >
@@ -61,7 +67,7 @@ export function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-foreground"
+            className="md:hidden text-white"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
@@ -77,7 +83,7 @@ export function Navigation() {
                 key={link.href} 
                 href={link.href}
                 data-testid={`mobile-nav-link-${link.label.toLowerCase().replace(' ', '-')}`}
-                className={`block py-2 text-foreground hover:text-accent transition-colors duration-300 ${
+                className={`block py-2 text-white hover:text-accent transition-colors duration-300 ${
                   isActive(link.href) ? 'text-accent' : ''
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}

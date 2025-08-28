@@ -9,7 +9,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center parallax-bg" 
                style={{
-                 backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')`
+                 backgroundImage: `linear-gradient( rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://zanes.coffee/wp-content/uploads/2025/06/IMG_2754-Enhanced-NR-2048x1365.jpg')`
                }}
                data-testid="hero-section">
         <div className="container mx-auto px-6 text-center text-white">
@@ -35,15 +35,7 @@ export default function Home() {
                   🍽️ Explore Our Menu 🍽️
                 </Button>
               </Link>
-              <Link href="/about">
-                <Button 
-                  variant="outline"
-                  className="border-4 border-yellow-300 text-yellow-200 hover:bg-yellow-300 hover:text-gray-800 font-bold text-xl px-10 py-5 rounded-2xl shadow-2xl transform hover:scale-110 hover:-rotate-2 transition-all duration-300 animate-rubber-band"
-                  data-testid="button-meet-pets"
-                >
-                  🐕 Meet Our Pets 🐱
-                </Button>
-              </Link>
+              
             </div>
           </AnimatedSection>
         </div>
