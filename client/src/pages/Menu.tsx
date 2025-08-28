@@ -58,9 +58,14 @@ export default function Menu() {
                data-testid="menu-hero">
         <div className="container mx-auto px-6 text-center text-white">
           <AnimatedSection animation="fade-in">
-            <h1 className="font-serif text-6xl font-bold mb-6" data-testid="menu-hero-title">
-              THE MENU
+            <h1 className="font-fun text-7xl font-bold mb-6 animate-bounce" data-testid="menu-hero-title">
+              🍽️ THE MENU 🍽️
             </h1>
+            <div className="flex items-center justify-center space-x-4 text-2xl animate-fade-in">
+              <span className="animate-pulse">🥘</span>
+              <p className="font-bold font-playful">Delicious Dishes Await!</p>
+              <span className="animate-pulse">🥘</span>
+            </div>
           </AnimatedSection>
         </div>
       </section>
@@ -69,11 +74,11 @@ export default function Menu() {
       <AnimatedSection className="py-20 bg-muted">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-5xl font-bold mb-6 text-gradient" data-testid="menu-section-title">
-              Explore Our Menu
+            <h2 className="font-fun text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600 animate-wiggle" data-testid="menu-section-title">
+              🌟 Explore Our Menu 🌟
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="menu-section-subtitle">
-              Our Chef Parul Ghosal, the extraordinaire! Zane himself works to ensure that every guest feels like a home with us.
+            <p className="text-2xl text-gray-700 dark:text-gray-300 font-playful font-semibold max-w-3xl mx-auto animate-bounce-gentle" data-testid="menu-section-subtitle">
+              👨‍🍳 Our Chef Parul Ghosal, the extraordinaire! Zane himself works to ensure that every guest feels like a home with us! 🏠
             </p>
           </div>
 
@@ -83,10 +88,10 @@ export default function Menu() {
               <Button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
-                className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
+                className={`px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-110 hover:rotate-3 ${
                   activeCategory === category.id
-                    ? 'bg-accent text-accent-foreground'
-                    : 'bg-card text-card-foreground hover:bg-accent hover:text-accent-foreground'
+                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-2xl animate-pulse scale-110'
+                    : 'bg-white text-orange-600 border-2 border-orange-300 hover:bg-orange-100 shadow-lg'
                 }`}
                 data-testid={`filter-button-${category.id}`}
               >
@@ -103,8 +108,8 @@ export default function Menu() {
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-xl text-muted-foreground" data-testid="no-items-message">
-                No items found in this category.
+              <p className="text-2xl text-gray-600 font-playful font-bold animate-bounce" data-testid="no-items-message">
+                😢 No items found in this category! Try another one! 🔍
               </p>
             </div>
           ) : (

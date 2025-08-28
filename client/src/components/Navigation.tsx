@@ -38,23 +38,24 @@ export function Navigation() {
                 key={link.href} 
                 href={link.href}
                 data-testid={`nav-link-${link.label.toLowerCase().replace(' ', '-')}`}
+                className={`text-foreground hover:text-accent transition-all duration-300 font-medium hover:scale-105 hover:rotate-1 ${
+                  isActive(link.href) ? 'text-accent font-bold' : ''
+                }`}
               >
-                <a className={`text-foreground hover:text-accent transition-colors duration-300 font-medium ${
-                  isActive(link.href) ? 'text-accent' : ''
-                }`}>
-                  {link.label}
-                </a>
+                {link.label}
               </Link>
             ))}
           </div>
 
           {/* Order Now Button */}
-          <Button 
-            className="hidden md:block bg-accent text-accent-foreground hover:bg-accent/90 hover-scale"
-            data-testid="button-order-now"
-          >
-            Order Now
-          </Button>
+          <Link href="/order">
+            <Button 
+              className="hidden md:block bg-accent text-accent-foreground hover:bg-accent/90 hover-scale animate-pulse-soft"
+              data-testid="button-order-now"
+            >
+              🍽️ Order Now
+            </Button>
+          </Link>
 
           {/* Mobile Menu Button */}
           <Button
@@ -76,23 +77,23 @@ export function Navigation() {
                 key={link.href} 
                 href={link.href}
                 data-testid={`mobile-nav-link-${link.label.toLowerCase().replace(' ', '-')}`}
+                className={`block py-2 text-foreground hover:text-accent transition-colors duration-300 ${
+                  isActive(link.href) ? 'text-accent' : ''
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
               >
-                <a 
-                  className={`block py-2 text-foreground hover:text-accent transition-colors duration-300 ${
-                    isActive(link.href) ? 'text-accent' : ''
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
+                {link.label}
               </Link>
             ))}
-            <Button 
-              className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90"
-              data-testid="button-mobile-order-now"
-            >
-              Order Now
-            </Button>
+            <Link href="/order">
+              <Button 
+                className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90"
+                data-testid="button-mobile-order-now"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                🍽️ Order Now
+              </Button>
+            </Link>
           </div>
         )}
       </div>

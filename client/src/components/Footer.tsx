@@ -27,13 +27,13 @@ export function Footer() {
             <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
             <div className="space-y-2">
               {quickLinks.map((link) => (
-                <Link key={link.href} href={link.href}>
-                  <a 
-                    className="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-colors duration-300"
-                    data-testid={`footer-link-${link.label.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {link.label}
-                  </a>
+                <Link 
+                  key={link.href} 
+                  href={link.href}
+                  className="block text-opacity-80 text-primary-foreground hover:text-opacity-100 transition-all duration-300 hover:scale-105 hover:translate-x-2"
+                  data-testid={`footer-link-${link.label.toLowerCase().replace(' ', '-')}`}
+                >
+                  {link.label}
                 </Link>
               ))}
             </div>

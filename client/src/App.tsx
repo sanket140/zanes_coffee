@@ -9,6 +9,7 @@ import About from "@/pages/About";
 import Menu from "@/pages/Menu";
 import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
+import Order from "@/pages/Order";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/menu" component={Menu} />
         <Route path="/gallery" component={Gallery} />
         <Route path="/contact" component={Contact} />
+        <Route path="/order" component={Order} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

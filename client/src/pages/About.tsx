@@ -12,9 +12,14 @@ export default function About() {
                data-testid="about-hero">
         <div className="container mx-auto px-6 text-center text-white">
           <AnimatedSection animation="fade-in">
-            <h1 className="font-serif text-6xl font-bold mb-6 text-gradient" data-testid="about-hero-title">
-              ABOUT US
+            <h1 className="font-fun text-7xl font-bold mb-6 animate-bounce" data-testid="about-hero-title">
+              🏠 ABOUT US 🏠
             </h1>
+            <div className="flex items-center justify-center space-x-4 text-2xl animate-fade-in">
+              <span className="animate-pulse">💝</span>
+              <p className="font-bold font-playful">Our Story, Our Family!</p>
+              <span className="animate-pulse">💝</span>
+            </div>
           </AnimatedSection>
         </div>
       </section>
@@ -24,8 +29,8 @@ export default function About() {
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-serif text-4xl font-bold mb-6" data-testid="about-main-title">
-                Where Coffee Meets Companionship
+              <h2 className="font-fun text-5xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-600 animate-wiggle" data-testid="about-main-title">
+                ☕ Where Coffee Meets Companionship 🐾
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p data-testid="about-paragraph-1">
@@ -66,8 +71,8 @@ export default function About() {
       {/* Features Section */}
       <AnimatedSection className="py-20 bg-muted">
         <div className="container mx-auto px-6">
-          <h2 className="font-serif text-4xl font-bold text-center mb-16 text-gradient" data-testid="features-title">
-            What Makes Us Special
+          <h2 className="font-fun text-5xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 animate-bounce" data-testid="features-title">
+            ✨ What Makes Us Special ✨
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">
