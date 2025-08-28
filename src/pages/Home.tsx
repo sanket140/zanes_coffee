@@ -1,6 +1,6 @@
 import { ChevronDown, Coffee, Heart, PawPrint } from 'lucide-react';
-import { AnimatedSection } from '@/components/AnimatedSection';
-import { Button } from '@/components/ui/button';
+import { AnimatedSection } from '../components/AnimatedSection';
+import { Button } from '../components/ui/button';
 import { Link } from 'wouter';
 
 export default function Home() {
